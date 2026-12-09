@@ -4,6 +4,8 @@
 
 我们 5 个人把自己做的 App 和小程序放在一起，共同展示、共同推广。以后也开放给其他独立开发者投稿：大家上来能找到好用的东西，也能讲自己的故事、宣传自己的作品。
 
+由 [独立开发者军团 ronin-devs](https://github.com/ronin-devs) 共同维护。
+
 > **第一次来？先读 [MUST_READ.md](MUST_READ.md)，读完再动手。**
 
 **状态**：想法阶段（2026-12-09）。文档先行，开工会 2026-12-13，目标 2027-01-10 上线。
@@ -48,6 +50,6 @@ progress/        每人一个进度文件
 ## 怎么参与
 
 1. 读 [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md)。
-2. 从最新的 `main` 开自己的分支 → push → 开 PR → 至少 1 位其他成员 approve → 你自己 squash merge。不直接推 `main`。
+2. 从最新的 `main` 开自己的分支 → push → 开 PR → 自动检查通过 → 你自己 squash merge。不直接推 `main`。
 3. 每次结束工作前，在 `progress/<你的名字>.md` 写一条进度。
 4. 上架自己的作品：照着 `content/` 里的 `example-app` 样例各加一个文件。
