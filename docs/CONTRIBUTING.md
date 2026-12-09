@@ -14,7 +14,7 @@
 ```bash
 git clone https://github.com/<你的用户名>/app-hub.git
 cd app-hub
-git remote add upstream https://github.com/<仓库负责人>/app-hub.git
+git remote add upstream https://github.com/starstarrr/app-hub.git
 ```
 
 ## 3. 日常流程
