@@ -6,9 +6,10 @@
 
 5 个人都是仓库协作者，权限一样，走标准的 PR 流程：
 
-**开分支 → push 分支 → 开 PR → 至少 1 位其他成员 approve → 作者本人 squash merge。**
+**开分支 → push 分支 → 开 PR → 自动检查通过 + 至少 1 位其他成员 approve → 作者本人 squash merge。**
 
-- `main` 受保护：不能直接推，不能 force push，没有 approve 合并不了。
+- `main` 受保护：不能直接推，不能 force push；没有 approve、自动检查没通过，都合并不了。
+- **自动检查**（`.github/workflows/check.yml`，检查名 `backend-check`）：每个 PR 自动跑后端类型检查、测试和 `content/` 校验。PR 页面下方显示红叉就点进去看哪一步错了，改完推到同一个分支会自动重跑。提 PR 前在 `backend/` 里先跑 `npm run validate`，能省一轮等待。
 - push、开 PR、合并都由**本人亲手**做，不交给 AI 工具。
 
 ## 2. 第一次：克隆仓库
