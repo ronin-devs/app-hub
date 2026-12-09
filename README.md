@@ -48,6 +48,6 @@ progress/        每人一个进度文件
 ## 怎么参与
 
 1. 读 [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md)。
-2. **只有仓库负责人能 push 和合并。** 你先 fork 本仓库，在自己的 fork 里开分支、推代码，再向本仓库开 PR，等负责人合并。
+2. 从最新的 `main` 开自己的分支 → push → 开 PR → 至少 1 位其他成员 approve → 你自己 squash merge。不直接推 `main`。
 3. 每次结束工作前，在 `progress/<你的名字>.md` 写一条进度。
 4. 上架自己的作品：照着 `content/` 里的 `example-app` 样例各加一个文件。

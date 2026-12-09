@@ -22,9 +22,9 @@
 
 ## 禁止事项
 
-- **只有仓库负责人能 push 到本仓库和合并 PR。** 其他人用 fork 流程（见 docs/CONTRIBUTING.md）。
-- **AI 工具不执行任何远程 Git 操作**：不 push、不 merge、不开或合并 PR、不改 GitHub 设置。只在本地改代码，必要时可以本地 commit；推送和合并由人来做。
-- 不 force push 别人在看的分支。
+- 不直接推 `main`；所有改动走 PR，至少 1 位其他成员 approve 后由作者本人合并（见 docs/CONTRIBUTING.md）。
+- **AI 工具不执行任何远程 Git 操作**：不 push、不开 PR、不 approve、不 merge、不改 GitHub 设置。只在本地改代码，必要时可以本地 commit；这些远程操作由人本人来做。
+- 不 force push `main`，也不 force push 别人在审的分支。
 - 不提交密钥、token、`.env*` 文件。密钥只放在本地 `.env.local` 和部署平台的环境变量里。
 - 不把视频文件放进仓库：视频传到 B 站 / YouTube，JSON 里只填链接。
 - AI 工具只改本任务涉及的文件，不顺手重构别人的代码，不擅自升级或新增依赖。

@@ -2,34 +2,36 @@
 
 目标：5 个人同时写，互不冲突，每个人的进度别人都看得到。
 
-## 1. 谁能 push、谁能合并
+## 1. 规则
 
-**只有仓库负责人能 push 到本仓库，也只有仓库负责人能合并 PR。** 其他人都用 fork 流程：在自己的 fork 里推代码，再向本仓库开 PR。
+5 个人都是仓库协作者，权限一样，走标准的 PR 流程：
 
-## 2. 第一次：fork 并配置
+**开分支 → push 分支 → 开 PR → 至少 1 位其他成员 approve → 作者本人 squash merge。**
 
-1. 在 GitHub 打开本仓库，点右上角 **Fork**，fork 到你自己的账号。
-2. 克隆你自己的 fork，并把本仓库加为 `upstream`：
+- `main` 受保护：不能直接推，不能 force push，没有 approve 合并不了。
+- push、开 PR、合并都由**本人亲手**做，不交给 AI 工具。
+
+## 2. 第一次：克隆仓库
 
 ```bash
-git clone https://github.com/<你的用户名>/app-hub.git
+git clone https://github.com/starstarrr/app-hub.git
 cd app-hub
-git remote add upstream https://github.com/starstarrr/app-hub.git
 ```
 
 ## 3. 日常流程
 
 ```bash
 git checkout main
-git pull upstream main                  # 拿本仓库最新的 main
+git pull origin main                    # 拿最新的 main
 git checkout -b feat/<名字>-<内容>       # 例如 feat/fe-detail-page
 # ……写代码，更新自己的 progress……
-git push origin feat/<名字>-<内容>       # 推到你自己的 fork
-# 在 GitHub 上向本仓库的 main 开 PR，填模板，等负责人审核和合并
+git push -u origin feat/<名字>-<内容>
+# 在 GitHub 上开 PR，填模板，指定一位审核人
 ```
 
-- 负责人审核通过后用 squash merge 合并。审核意见要改的，继续推到同一个分支，PR 会自动更新。
-- 每天开工前先 `git pull upstream main`，把最新的 `main` 合进自己的分支。
+- 审核人提了修改意见：继续推到同一个分支，PR 会自动更新。
+- 审核人 approve 后，**作者本人**点 Squash and merge，然后删掉分支。
+- 每天开工前先 `git pull origin main`，把最新的 `main` 合进自己的分支。
 
 ## 4. 分支命名
 
@@ -61,8 +63,9 @@ git push origin feat/<名字>-<内容>       # 推到你自己的 fork
 
 ## 7. 审核 PR
 
-- 合并只由仓库负责人做；其他人可以在 PR 下留评论帮忙看。
-- 负责人 24 小时内审完。
+- 被指定的审核人 24 小时内审完。
+- 改到某人负责的目录（见 MUST_READ 第三节），要请那个人审。
+- 不能 approve 自己的 PR。
 - 看三件事：只做了描述里说的事；没改别人的目录；附带了 progress 更新。
 - 有页面改动的，点开 Cloudflare Pages 的预览链接实际用一遍。
 - 有问题就写出具体改法，不只说「不行」。
