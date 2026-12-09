@@ -1,5 +1,12 @@
 # 后端 + 文档 · starstarrr · progress
 
+## 2026-12-09（下午）
+- 完成：content/ 校验脚本（backend/）：按 DATA_SCHEMA 检查作品、开发者、故事和图片，报错中英双语，指出文件、字段和改法；--strict 上线模式、--lang 选语言；30 个测试和类型检查都通过；样例数据配了占位图，能通过校验
+- 进行中：无
+- 卡住了 / 需要谁帮忙：无
+- 下一步：静态接口生成（12/22）
+- 相关 PR：feat/be-validate
+
 ## 2026-12-09
 - 完成：建仓库；写好 MUST_READ、README、AGENTS，以及 docs/ 下的 PRD、ARCHITECTURE、ROADMAP、CONTRIBUTING、DATA_SCHEMA、API、STORY_GUIDE、DECISIONS 初稿；content/ 样例数据
 - 进行中：等大家加入仓库

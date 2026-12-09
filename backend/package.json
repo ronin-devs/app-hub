@@ -1,0 +1,22 @@
+{
+  "name": "app-hub-backend",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "validate": "node --disable-warning=ExperimentalWarning scripts/validate.ts",
+    "validate:strict": "node --disable-warning=ExperimentalWarning scripts/validate.ts --strict",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.ts",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2"
+  }
+}

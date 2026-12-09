@@ -93,4 +93,17 @@ publishedAt: 2026-12-26
 
 ## 5. 校验
 
-后端会提供校验脚本（12/18），写错时会报出哪个文件的哪个字段不对。上架作品的 PR 必须通过校验。
+改了 `content/` 的 PR 必须先通过校验。第一次用先装依赖（需要 Node 24）：
+
+```bash
+cd backend
+npm ci
+npm run validate
+```
+
+- 报错会指出**哪个文件、哪个字段、怎么改**，中英双语。
+- `✗` 是错误，必须改完才能提 PR；`!` 是提醒（比如还没有视频或故事），上线前要处理。
+- 只看一种语言：`npm run validate -- --lang zh` 或 `--lang en`。
+- 上线前用 `npm run validate:strict`，提醒也算错误。
+
+校验规则的代码在 `backend/src/schema.ts`，和本文档保持一致；改规则时两边一起改。
