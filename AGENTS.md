@@ -22,7 +22,7 @@
 
 ## 禁止事项
 
-- 不直接推 `main`；所有改动走 PR，至少 1 位其他成员 approve 后由作者本人合并（见 docs/CONTRIBUTING.md）。
+- 不直接推 `main`；所有改动走 PR，自动检查通过后由作者本人合并；改到别人负责的目录时，先让负责人看过（见 docs/CONTRIBUTING.md）。
 - **AI 工具不执行任何远程 Git 操作**：不 push、不开 PR、不 approve、不 merge、不改 GitHub 设置。只在本地改代码，必要时可以本地 commit；这些远程操作由人本人来做。
 - 不 force push `main`，也不 force push 别人在审的分支。
 - 不提交密钥、token、`.env*` 文件。密钥只放在本地 `.env.local` 和部署平台的环境变量里。
