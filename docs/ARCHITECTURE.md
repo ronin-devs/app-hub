@@ -56,7 +56,7 @@ app-hub/
 
 | 部分 | 平台 | 说明 |
 |---|---|---|
-| 前端 + 静态接口 | Cloudflare Pages（免费） | 合进 main 自动上线，每个 PR 自动生成预览链接 |
+| 前端 + 静态接口 | Cloudflare Pages（免费） | 合进 main 自动上线，每个 PR 自动生成预览链接；构建时先跑 `backend` 的 `npm run build:api`，再把 `backend/dist/` 里的 `api/`、`media/`、`_headers` 合进前端的输出目录 |
 | 写入接口 | Cloudflare Workers + D1 | 和 Pages 同一个域名，走 `/api/` 路径 |
 | 图片 | 先放仓库 `content/media/`，太多了再搬到 R2 | 每张截图小于 300KB |
 | 视频 | B 站（国内）/ YouTube | 仓库里只存链接 |

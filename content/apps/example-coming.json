@@ -1,0 +1,29 @@
+{
+  "slug": "example-coming",
+  "name": "示例即将上线",
+  "type": "app",
+  "category": "devtools",
+  "platforms": [
+    "web"
+  ],
+  "tagline": "即将上线样例：还没发布也可以先放上来",
+  "description": "还在开发、没有下载链接的作品，status 填 coming，links 全部留空。上线后把 status 改成 live 或 beta，并补上链接。",
+  "icon": "media/example-coming/icon.png",
+  "video": {
+    "bilibili": "",
+    "youtube": ""
+  },
+  "links": {
+    "appStore": "",
+    "googlePlay": "",
+    "web": "",
+    "tryOnline": ""
+  },
+  "miniprogram": null,
+  "makers": [
+    "example-maker"
+  ],
+  "status": "coming",
+  "createdAt": "2026-12-09",
+  "updatedAt": "2026-12-09"
+}

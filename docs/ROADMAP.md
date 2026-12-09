@@ -23,14 +23,14 @@
 |---|---|
 | 12/10 | 仓库建好，仓库迁到组织 ronin-devs，4 人加为组织 owner，开启 main 分支保护；本仓库的初版文档 |
 | 12/13 | 开工会：过一遍文档，记录决定 |
-| 12/16 | `DATA_SCHEMA.md` 定稿 + `content/` 样例数据（App、小程序、即将上线各 1 条） |
+| 12/16 | `DATA_SCHEMA.md` 定稿 + `content/` 样例数据（App、小程序、即将上线各 1 条）　样例已完成（12/09） |
 | 12/18 | 校验脚本：`content/` 里的文件写错时报出具体字段 |
 | 12/19 | `API.md` 定稿（M0） |
-| 12/22 | 静态接口生成：`/api/apps.json`、`/api/apps/<slug>.json` 等 |
-| 12/24 | 故事 Markdown 转 HTML；Cloudflare Pages 自动部署和 PR 预览链接可用 |
+| 12/22 | 静态接口生成：`/api/apps.json`、`/api/apps/<slug>.json` 等　已完成（12/09） |
+| 12/24 | 故事 Markdown 转 HTML（已完成，12/09）；Cloudflare Pages 自动部署和 PR 预览链接可用 |
 | 01/05 | Worker + D1：`POST /api/submissions` 投稿接口 |
 | 01/07 | `POST /api/events` 点击统计；正式域名 + HTTPS |
-| 01/09 | 上线前检查（M3） |
+| 01/09 | 上线前检查（M3）：删掉 `example-*` 样例；`npm run validate:strict` 通过 |
 
 ## 前端组（分工和细节由前端组自己定）
 
