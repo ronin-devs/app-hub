@@ -1,0 +1,28 @@
+# 依赖和构建产物
+node_modules/
+dist/
+build/
+.next/
+out/
+.wrangler/
+.cache/
+
+# 密钥：永远不进仓库
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 视频和大文件放 B 站 / YouTube，不进仓库
+*.mp4
+*.mov
+*.webm
+*.psd
+*.fig
+
+# 系统和编辑器
+.DS_Store
+.vscode/
+.idea/
+*.log

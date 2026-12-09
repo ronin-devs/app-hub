@@ -1,0 +1,7 @@
+{
+  "id": "example-maker",
+  "name": "示例开发者",
+  "avatar": "media/makers/example-maker.png",
+  "bio": "这是一个样例，复制后改成你自己的介绍",
+  "links": { "github": "", "xiaohongshu": "", "website": "" }
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "example-app",
+  "name": "示例 App",
+  "type": "app",
+  "category": "health",
+  "tags": ["日记", "情绪"],
+  "platforms": ["ios", "web"],
+  "tagline": "这是一个样例，照着它填你自己的作品",
+  "description": "复制这个文件，改名为 <你的作品 slug>.json，再把每个字段换成你自己作品的信息。字段规则见 docs/DATA_SCHEMA.md。",
+  "icon": "media/example-app/icon.png",
+  "screenshots": [],
+  "video": { "bilibili": "", "youtube": "" },
+  "links": { "appStore": "", "googlePlay": "", "web": "", "tryOnline": "" },
+  "miniprogram": null,
+  "makers": ["example-maker"],
+  "status": "coming",
+  "featured": false,
+  "createdAt": "2026-12-09",
+  "updatedAt": "2026-12-09"
+}
