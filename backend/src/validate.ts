@@ -4,7 +4,7 @@ import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import type { z } from "zod";
-import { fromZodMessage, msg, type Msg } from "./i18n.ts";
+import { msg, type Msg } from "./i18n.ts";
 import {
   appSchema,
   charCount,
@@ -15,6 +15,7 @@ import {
   type App,
   type Maker,
 } from "./schema.ts";
+import { zodIssues } from "./zod-issues.ts";
 
 /** 故事文件：--- frontmatter --- 正文 / story file: frontmatter block, then body */
 export const FRONTMATTER_RE = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/;
@@ -33,14 +34,6 @@ const IGNORED = new Set([".DS_Store", ".gitkeep"]);
 const VIDEO_EXT = new Set([".mp4", ".mov", ".webm", ".avi", ".mkv", ".m4v"]);
 const IMAGE_EXT = new Set([".png", ".jpg", ".jpeg", ".webp"]);
 
-const TYPE_NAMES: Record<string, Msg> = {
-  string: msg("文字（用双引号括起来）", "a string (in double quotes)"),
-  number: msg("数字", "a number"),
-  boolean: msg("true 或 false", "true or false"),
-  array: msg("列表 [ ]", "a list [ ]"),
-  object: msg("对象 { }", "an object { }"),
-  null: msg("null", "null"),
-};
 
 type Add = (level: Level, file: string, message: Msg, field?: string) => void;
 
@@ -419,53 +412,7 @@ async function walk(dir: string): Promise<string[]> {
 
 /** 把 zod 报错翻译成双语 / translate zod issues into bilingual messages */
 function reportZod(error: z.ZodError, data: unknown, file: string, add: Add) {
-  for (const issue of error.issues) {
-    const field = formatPath(issue.path);
-    switch (issue.code) {
-      case "unrecognized_keys":
-        for (const key of issue.keys) {
-          add(
-            "error",
-            file,
-            msg("不认识的字段，是不是拼错了？", "unknown field; is it a typo?"),
-            field ? `${field}.${key}` : key,
-          );
-        }
-        break;
-      case "invalid_type": {
-        if (getAt(data, issue.path) === undefined) {
-          add("error", file, msg("缺少必填字段", "required field is missing"), field);
-        } else {
-          const want = TYPE_NAMES[issue.expected] ?? msg(issue.expected, issue.expected);
-          add("error", file, msg(`类型不对：应该是${want.zh}`, `wrong type: expected ${want.en}`), field);
-        }
-        break;
-      }
-      case "invalid_value": {
-        const values = issue.values.map(String);
-        add("error", file, msg(`只能是这些值之一：${values.join("、")}`, `must be one of: ${values.join(", ")}`), field);
-        break;
-      }
-      default:
-        add("error", file, fromZodMessage(issue.message), field);
-    }
-  }
-}
-
-function formatPath(p: PropertyKey[]): string | undefined {
-  if (p.length === 0) return undefined;
-  return p
-    .map((k, i) => (typeof k === "number" ? `[${k}]` : i === 0 ? String(k) : `.${String(k)}`))
-    .join("");
-}
-
-function getAt(data: unknown, p: PropertyKey[]): unknown {
-  let cur: unknown = data;
-  for (const k of p) {
-    if (cur === null || typeof cur !== "object") return undefined;
-    cur = (cur as Record<PropertyKey, unknown>)[k];
-  }
-  return cur;
+  for (const i of zodIssues(error, data)) add("error", file, i.message, i.field);
 }
 
 /** 读 PNG 文件头里的宽高 / read width and height from a PNG header */

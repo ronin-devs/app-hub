@@ -1,5 +1,12 @@
 # 后端 + 文档 · starstarrr · progress
 
+## 2026-12-09（续）
+- 完成：PR #3 静态接口已合并；写入接口 Worker（投稿 + 点击统计）代码、D1 表结构、本地开发配置；测试用 Node 自带 SQLite 跑真实的表结构；API.md 写入接口部分更新，错误格式统一成中英双语
+- 进行中：无
+- 卡住了 / 需要谁帮忙：部署要用我的 Cloudflare 账号，等前端技术栈定了一起配
+- 下一步：12/13 开工会；Pages + Worker 部署
+- 相关 PR：feat/be-worker
+
 ## 2026-12-09（深夜）
 - 完成：样例数据补齐（App、小程序、即将上线各 1 条）；静态接口生成 `npm run build:api`（作品列表 / 详情、故事、开发者、meta，故事 Markdown 转安全的 HTML，B 站 / YouTube 播放器地址）；本地接口服务器 `npm run dev:api`；49 个测试通过；自动检查加了生成接口这一步；API.md 更新到 v0.2
 - 进行中：无

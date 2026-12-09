@@ -14,7 +14,7 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 /** 按字符数算长度，中文和 emoji 都算 1 个字。 */
 export const charCount = (s: string) => Array.from(s).length;
 
-const text = (max: number) =>
+export const text = (max: number) =>
   z
     .string()
     .refine((s) => s.trim().length > 0, { message: m("不能为空", "must not be empty") })
@@ -34,7 +34,7 @@ const date = z
     return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
   }, { message: m("不是一个真实存在的日期", "not a real calendar date") });
 
-const httpsUrl = z.string().refine((s) => {
+export const httpsUrl = z.string().refine((s) => {
   if (s === "") return true;
   try {
     return new URL(s).protocol === "https:";
@@ -43,7 +43,7 @@ const httpsUrl = z.string().refine((s) => {
   }
 }, { message: m("要么留空，要么填完整的 https:// 链接", "leave empty or use a full https:// URL") });
 
-const hostIs = (s: string, hosts: string[]) => {
+export const hostIs = (s: string, hosts: string[]) => {
   try {
     const h = new URL(s).hostname.replace(/^www\.|^m\./, "");
     return hosts.includes(h);

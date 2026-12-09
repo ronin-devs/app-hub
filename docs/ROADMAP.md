@@ -28,8 +28,8 @@
 | 12/19 | `API.md` 定稿（M0） |
 | 12/22 | 静态接口生成：`/api/apps.json`、`/api/apps/<slug>.json` 等　已完成（12/09） |
 | 12/24 | 故事 Markdown 转 HTML（已完成，12/09）；Cloudflare Pages 自动部署和 PR 预览链接可用 |
-| 01/05 | Worker + D1：`POST /api/submissions` 投稿接口 |
-| 01/07 | `POST /api/events` 点击统计；正式域名 + HTTPS |
+| 01/05 | Worker + D1：`POST /api/submissions` 投稿接口（代码和测试已完成，12/09；01/05 部署） |
+| 01/07 | `POST /api/events` 点击统计（代码已完成，12/09）；正式域名 + HTTPS |
 | 01/09 | 上线前检查（M3）：删掉 `example-*` 样例；`npm run validate:strict` 通过 |
 
 ## 前端组（分工和细节由前端组自己定）

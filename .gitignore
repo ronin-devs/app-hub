@@ -26,3 +26,8 @@ out/
 .vscode/
 .idea/
 *.log
+
+# Cloudflare Workers 本地密钥
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
