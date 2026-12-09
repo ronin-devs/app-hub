@@ -1,5 +1,12 @@
 # 后端 + 文档 · starstarrr · progress
 
+## 2026-12-09（文档双语 · bilingual docs）
+- 完成 · Done：PR #4 写入接口已合并；仓库里所有文档改成中英双语（MUST_READ、README、AGENTS、CLAUDE、docs/、backend 和 frontend 的 README、PR 模板、progress 模板）；STORY_GUIDE 模板补上 publishedAt；邀请 2 位队友加入组织 · PR #4 merged; every doc in the repo is now bilingual; STORY_GUIDE template gained publishedAt; invited 2 teammates to the org
+- 进行中 · In progress：等队友接受邀请 · waiting for teammates to accept
+- 卡住了 / 需要谁帮忙 · Blocked：无 · none
+- 下一步 · Next：12/13 开工会；部署手册 · kickoff 12/13; deployment runbook
+- 相关 PR · Related PRs：docs/bilingual
+
 ## 2026-12-09（续）
 - 完成：PR #3 静态接口已合并；写入接口 Worker（投稿 + 点击统计）代码、D1 表结构、本地开发配置；测试用 Node 自带 SQLite 跑真实的表结构；API.md 写入接口部分更新，错误格式统一成中英双语
 - 进行中：无
