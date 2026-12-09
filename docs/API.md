@@ -27,10 +27,17 @@ npm run dev:api   # http://localhost:4000/api/apps.json
 - **图片地址以 `/media/` 开头**（同域名），前端直接放进 `src`；部署时设了 `SITE_URL` 会变成完整地址。
 - 没有值的链接是空字符串 `""`，前端要判断空的不显示。
 - 列表接口带 `generatedAt`（生成时间，UTC）。
-- 不存在的地址返回 404。本地服务器返回：
+- 不存在的地址返回 404。
+- 出错时（本地服务器和写入接口）统一返回，`message` 中英双语，字段错误时多一个 `issues`：
 
 ```json
-{ "error": { "code": "not_found", "message": "不存在 · not found" } }
+{
+  "error": {
+    "code": "invalid_request",
+    "message": { "zh": "有字段没填对", "en": "some fields are invalid" },
+    "issues": [{ "field": "links.web", "message": { "zh": "要么留空，要么填完整的 https:// 链接", "en": "leave empty or use a full https:// URL" } }]
+  }
+}
 ```
 
 ## 读取接口
@@ -173,11 +180,24 @@ npm run dev:api   # http://localhost:4000/api/apps.json
 
 （上面只列了每类的第一个，完整列表看生成结果。）
 
-## 写入接口（01/05 起可用）
+## 写入接口（代码已完成，01/05 部署上线）
+
+Cloudflare Worker + D1，代码在 `backend/src/worker/`，表结构在 `backend/migrations/`。线上和网站同域名，不需要跨域。
+
+本地开发（端口 8787）：
+
+```bash
+cd backend
+cp .dev.vars.example .dev.vars   # 第一次
+npm run db:migrate:local         # 第一次，或者 migrations/ 有新文件时
+npm run dev:worker               # http://localhost:8787/api/submissions
+```
+
+本地已允许 `localhost` 任意端口跨域。
 
 ### `POST /api/submissions`
 
-外部开发者投稿。投稿进 D1，人工审核通过后由我们录入 `content/`。
+外部开发者投稿。投稿进 D1，人工审核通过后由我们录入 `content/`。`Content-Type: application/json`。
 
 请求：
 
@@ -190,23 +210,38 @@ npm run dev:api   # http://localhost:4000/api/apps.json
   "links": { "web": "https://…" },
   "video": "https://www.bilibili.com/video/…",
   "storyDraft": "开发者故事初稿，可选",
-  "contact": "联系方式（邮箱或微信号）"
+  "contact": "联系方式（邮箱或微信号）",
+  "website": ""
 }
 ```
 
-响应 `201`：
+| 字段 | 必填 | 规则 |
+|---|---|---|
+| `name` | 是 | 最多 30 字 |
+| `type` | 是 | `app` 或 `miniprogram` |
+| `category` | 是 | 同 DATA_SCHEMA 的细分区 |
+| `tagline` | 是 | 最多 30 字 |
+| `links` | 否 | `appStore`、`googlePlay`、`web`、`tryOnline`，都要 `https://` |
+| `video` | 否 | B 站或 YouTube 链接 |
+| `storyDraft` | 否 | 最多 3000 字 |
+| `contact` | 是 | 最多 100 字 |
+| `website` | 否 | **防机器人的隐藏字段**：表单里放一个用户看不见的输入框，名字叫 website，真人不会填；填了的请求会假装成功但不保存 |
 
-```json
-{ "id": "sub_123", "status": "pending" }
-```
+响应：
 
-- 必填：`name`、`type`、`category`、`tagline`、`contact`。
-- 限流：同一 IP 每小时最多 5 次。
-- 联系方式只给审核的人看，不会公开。
+| 状态码 | 含义 |
+|---|---|
+| `201` | `{ "id": "sub_…", "status": "pending" }` |
+| `400` | 字段错误，`issues` 里逐个说明（中英双语），可以直接显示在对应输入框下面 |
+| `413` | 请求超过 16KB |
+| `415` | 不是 JSON |
+| `429` | 同一 IP 一小时内超过 5 次，`Retry-After` 头给出秒数 |
+
+- 联系方式只给审核的人看，不会公开。限流只保存 IP 加盐后的哈希，1 天后删除。
 
 ### `POST /api/events`
 
-统计点击，不需要登录，不记录个人信息。
+统计点击，不需要登录，不记录个人信息（只按天累计次数）。
 
 请求：
 
@@ -214,7 +249,10 @@ npm run dev:api   # http://localhost:4000/api/apps.json
 { "type": "click_download", "slug": "example-app", "target": "appStore" }
 ```
 
-`type` 取值：`view_app`、`click_download`、`click_try`、`play_video`。响应 `204`，没有内容。
+- `type`：`view_app`、`click_download`、`click_try`、`play_video`。
+- `target`（可选）：`appStore`、`googlePlay`、`web`、`tryOnline`、`miniprogram`、`bilibili`、`youtube`。
+- 响应 `204`，没有内容；格式错误返回 `400`。
+- 推荐用 `navigator.sendBeacon("/api/events", JSON.stringify({...}))`，页面跳走也能发出去（发出的是 `text/plain`，这个接口接受）。
 
 ## 版本和改动
 

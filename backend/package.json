@@ -10,6 +10,8 @@
     "validate:strict": "node --disable-warning=ExperimentalWarning scripts/validate.ts --strict",
     "build:api": "node --disable-warning=ExperimentalWarning scripts/build-api.ts",
     "dev:api": "node --disable-warning=ExperimentalWarning scripts/serve.ts",
+    "dev:worker": "npx --yes wrangler@4.172.1 dev --port 8787",
+    "db:migrate:local": "npx --yes wrangler@4.172.1 d1 migrations apply app-hub --local",
     "test": "node --disable-warning=ExperimentalWarning --test test/*.test.ts",
     "typecheck": "tsc"
   },
