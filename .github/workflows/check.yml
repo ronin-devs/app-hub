@@ -43,3 +43,6 @@ jobs:
 
       - name: 校验 content/ · validate content/
         run: npm run validate
+
+      - name: 生成接口 · build API
+        run: npm run build:api

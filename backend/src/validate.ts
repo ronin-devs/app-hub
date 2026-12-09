@@ -16,6 +16,9 @@ import {
   type Maker,
 } from "./schema.ts";
 
+/** 故事文件：--- frontmatter --- 正文 / story file: frontmatter block, then body */
+export const FRONTMATTER_RE = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/;
+
 export type Level = "error" | "warning";
 export interface Issue {
   level: Level;
@@ -261,7 +264,7 @@ export async function validateContent(contentDir: string): Promise<Issue[]> {
       );
     }
     const raw = await readFile(file, "utf8");
-    const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(raw);
+    const m = FRONTMATTER_RE.exec(raw);
     if (!m) {
       add(
         "error",

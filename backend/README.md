@@ -8,6 +8,8 @@
 npm ci                    # 第一次先装依赖
 npm run validate          # 校验 content/（中英双语提示）
 npm run validate:strict   # 上线前：提醒也算错误
+npm run build:api         # 生成静态接口到 dist/（先校验，有错误不生成）
+npm run dev:api           # 本地接口服务器 http://localhost:4000，改 content/ 自动重新生成
 npm test                  # 跑测试
 npm run typecheck         # TypeScript 类型检查
 ```
@@ -15,15 +17,20 @@ npm run typecheck         # TypeScript 类型检查
 ## 结构
 
 ```
-src/schema.ts      数据格式的代码版本（和 docs/DATA_SCHEMA.md 保持一致）
-src/validate.ts    校验 content/：字段、图片、开发者、故事、交叉引用
-src/i18n.ts        中英双语提示
-scripts/validate.ts  命令行入口
+src/schema.ts        数据格式的代码版本（和 docs/DATA_SCHEMA.md 保持一致）
+src/validate.ts      校验 content/：字段、图片、开发者、故事、交叉引用
+src/build.ts         生成静态接口（格式和 docs/API.md 保持一致，开头是接口的 TypeScript 类型）
+src/labels.ts        类型、细分区、平台、状态的中英文名
+src/i18n.ts          中英双语提示
+scripts/validate.ts  校验命令
+scripts/build-api.ts 生成命令（--out 输出目录，--site-url 或 SITE_URL 图片完整地址）
+scripts/serve.ts     本地接口服务器
 test/              测试（临时目录里造数据，不碰真实 content/）
 ```
 
 ## 计划
 
 1. ~~`content/` 校验脚本（12/18）~~ 已完成
-2. 静态接口生成 `/api/*.json` + 故事 Markdown 转 HTML（12/22–12/24）
-3. Cloudflare Worker + D1：投稿和点击统计（01/05–01/07）
+2. ~~静态接口生成 `/api/*.json` + 故事 Markdown 转 HTML（12/22–12/24）~~ 已完成
+3. Cloudflare Pages 自动部署和 PR 预览（12/24，要等前端技术栈定了一起配）
+4. Cloudflare Worker + D1：投稿和点击统计（01/05–01/07）

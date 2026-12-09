@@ -2,7 +2,7 @@
 
 状态：草案 v0.1（2026-12-09），12/16 定稿。**只由后端负责人修改**，改动要在群里通知前端组。
 
-所有作品数据都在 `content/` 里：一个作品一个文件，作者只改自己的。样例见 `content/*/example-app.*`。
+所有作品数据都在 `content/` 里：一个作品一个文件，作者只改自己的。样例：`example-app`（App）、`example-miniprogram`（小程序）、`example-coming`（即将上线），都放在 `content/` 对应目录里。复制最像你作品的那个改。样例上线前会删掉。
 
 ## 1. 作品：`content/apps/<slug>.json`
 

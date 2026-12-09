@@ -1,0 +1,37 @@
+{
+  "slug": "example-miniprogram",
+  "name": "示例小程序",
+  "type": "miniprogram",
+  "category": "game",
+  "tags": [
+    "休闲"
+  ],
+  "platforms": [
+    "wechat"
+  ],
+  "tagline": "小程序样例：小程序要多填 miniprogram",
+  "description": "小程序和 App 的区别：type 填 miniprogram，platforms 里要有小程序的平台，miniprogram 里填平台和小程序码图片路径。没有 App Store 链接的话 links 都留空。",
+  "icon": "media/example-miniprogram/icon.png",
+  "screenshots": [],
+  "video": {
+    "bilibili": "",
+    "youtube": ""
+  },
+  "links": {
+    "appStore": "",
+    "googlePlay": "",
+    "web": "",
+    "tryOnline": ""
+  },
+  "miniprogram": {
+    "platform": "wechat",
+    "qrcode": "media/example-miniprogram/qrcode.png"
+  },
+  "makers": [
+    "example-maker"
+  ],
+  "status": "live",
+  "featured": false,
+  "createdAt": "2026-12-09",
+  "updatedAt": "2026-12-09"
+}
