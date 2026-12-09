@@ -12,7 +12,7 @@
 
 | 目录 | 负责方 | 别人要改怎么办 |
 |---|---|---|
-| `docs/`、`AGENTS.md`、`CLAUDE.md` | 后端 + 文档 | 开 PR，由负责人审 |
+| `docs/`、`AGENTS.md`、`CLAUDE.md`、`.github/` | 后端 + 文档 | 开 PR，由负责人审 |
 | `backend/` | 后端 | 开 issue 说明需求 |
 | `frontend/` | 前端组 | 前端组内部自己定 |
 | `content/` | 每个作者只改自己的文件 | 改别人的作品前先问作者 |

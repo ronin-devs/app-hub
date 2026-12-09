@@ -6,7 +6,7 @@
 
 ## 一、红线（违反了 PR 一律不合并）
 
-1. **不直接推 `main`，一切改动走 PR。** 流程：开自己的分支 → push 分支 → 开 PR → **至少 1 位其他成员 approve** → 作者本人合并（squash merge）。不能自己批自己，也不要想办法绕过。
+1. **不直接推 `main`，一切改动走 PR。** 流程：开自己的分支 → push 分支 → 开 PR → **自动检查通过 + 至少 1 位其他成员 approve** → 作者本人合并（squash merge）。不能自己批自己，也不要想办法绕过。
 2. **不 force push。** `main` 绝对不行；别人在审的 PR 分支也不要 force push。
 3. **不改别人负责的目录。** 要改，先在群里问负责人，或者开 issue。谁负责什么见下面第三节。
 4. **不改数据格式和接口约定。** `docs/DATA_SCHEMA.md` 和 `docs/API.md` 只由后端负责人改。觉得不合理就提出来，不要自己改完了事。
@@ -28,7 +28,7 @@
 | 目录 / 文件 | 负责方 |
 |---|---|
 | 合并 PR | 任何成员，但要先有 1 位其他成员 approve；改到别人负责的目录，要那个负责人 approve |
-| `MUST_READ.md`、`AGENTS.md`、`docs/` | 后端 + 文档负责人 |
+| `MUST_READ.md`、`AGENTS.md`、`docs/`、`.github/`（自动检查） | 后端 + 文档负责人 |
 | `backend/` | 后端 |
 | `frontend/` | 前端组（技术栈和风格前端组自己定，定了写进 DECISIONS.md） |
 | `content/` 里你自己作品的文件 | 作者本人 |
